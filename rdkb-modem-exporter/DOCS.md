@@ -27,9 +27,12 @@ the add-on refuses it.
 | `expose_wan_ip` | `true` | Show public addresses in the UI, MQTT and events; turn off before sharing screenshots or logs |
 | `retention_days` | `30` | History kept, in the add-on's data directory |
 | `mqtt_entities` | none | Extra entity groups: `registration`, `system`, `events` |
-| `device_label` | from the modem | Home Assistant device title |
+| `device_name` | empty (`helix_modem`) | **Device id** (MQTT topics + entity ids). Not a name. Leave empty; change only to run a second copy next to an existing one |
+| `device_label` | from the modem | **Display name** (cosmetic): the device title in Home Assistant. Safe to change |
 | `log_level` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR` |
-| `mqtt_host`, `mqtt_port`, `mqtt_username`, `mqtt_password` | empty | Only for a broker that is **not** the Mosquitto add-on |
+| `mqtt_host`, `mqtt_port`, `mqtt_username`, `mqtt_password` | empty | Only for a broker that is **not** the Mosquitto add-on (EMQX, an external broker) |
+| `mqtt_tls`, `mqtt_tls_insecure` | empty (off) | TLS to that broker; `mqtt_tls_insecure` skips certificate verification (self-signed certificate) |
+| `mqtt_discovery_prefix` | `homeassistant` | Only if Home Assistant's MQTT integration uses another discovery prefix |
 
 Changes apply after the add-on is restarted.
 
@@ -42,9 +45,40 @@ summary sensors, per-channel sensors and a *Modem Reachable* binary sensor appea
 restart the add-on afterwards. With no broker at all the add-on still works (UI and history), and
 the log says `no MQTT broker found`.
 
-For a broker elsewhere, fill in `mqtt_host` (and the user and password if it needs them). The
-entity list and the automation blueprints are in the
+For any other broker, fill in `mqtt_host` (see the next section). An explicit `mqtt_host` always
+wins: the Supervisor is not asked at all. The entity list and the automation blueprints are in the
 [project documentation](https://github.com/mzac/rdkb-modem-exporter/blob/main/docs/home-assistant.md).
+
+## Using EMQX (or another broker)
+
+Only the **Mosquitto broker** add-on registers itself with the Supervisor. The EMQX add-on does
+not declare an MQTT service, so on an EMQX system the log says
+`no MQTT service from the Supervisor (HTTP 400 ...)`: that is expected. Set the options yourself:
+
+1. **`mqtt_host`**: the broker's host name. For the community EMQX add-on this is
+   **`a0d7b954-emqx`** (its own documentation gives `homeassistant` or `a0d7b954-emqx` for local
+   clients; add-ons reach each other by the add-on id with `_` replaced by `-`, and
+   `a0d7b954` is the id of the community add-ons repository). The id varies with the repository the
+   EMQX add-on came from: on its Info page the add-on id is shown in the URL
+   (`.../hassio/addon/<id>/info`), or check `GET /addons` in the Supervisor API. A broker on
+   another machine (Docker, Kubernetes, a server): its host name or IP address.
+2. **`mqtt_port`**: `1883` (plain, the default) or `8883` (TLS). With `8883` also turn on
+   `mqtt_tls`; EMQX's default certificate is self-signed, so either turn on `mqtt_tls_insecure` or
+   give the broker a certificate your system trusts.
+3. **`mqtt_username` / `mqtt_password`**: a user that EMQX accepts. In the EMQX dashboard (in the
+   Home Assistant sidebar, or port 18083; first login `admin` / `public`, change it) open
+   **Access Control > Authentication**, create a *Password-Based* authenticator with the
+   *Built-in Database* backend if there is none, then add a user to it (check the EMQX
+   documentation for the current screens). Use the same user in Home Assistant's own MQTT
+   integration. A broker with no authenticator accepts clients without a user name; leave the
+   user and password empty then.
+4. **`mqtt_discovery_prefix`**: leave empty unless you changed it in Home Assistant's MQTT
+   integration.
+5. Restart the add-on. The log shows the connection; a device **Cable Modem** (or the name from
+   the modem) appears under **Settings > Devices & services > MQTT**.
+
+Home Assistant itself must be connected to the same EMQX (MQTT integration) to turn the discovery
+messages into entities.
 
 ## The web interface
 
@@ -71,8 +105,10 @@ add-on is stopped while a backup runs, so the database is consistent; polling re
 * **The page says the modem is not answering**: open the modem address from another device on the
   same network as Home Assistant. Only one session is allowed on these modems at a time: log out of
   the modem's own web page.
-* **No MQTT entities**: check the log for `MQTT broker from the Supervisor`. Without it, install
-  and start the Mosquitto broker add-on, then restart this add-on.
+* **No MQTT entities**: check the log for `MQTT broker from the Supervisor`. Without it, either
+  install and start the Mosquitto broker add-on and restart this add-on, or set `mqtt_host` and the
+  other MQTT options (EMQX: see above). A refused login shows up as `MQTT connection refused` with the
+  reason code.
 * **Blank page in the sidebar**: reload the Home Assistant page once after the first start.
 * **Report a problem**: include the add-on log (the password is masked in it) in an issue at
   [mzac/rdkb-modem-exporter](https://github.com/mzac/rdkb-modem-exporter/issues). Never post a

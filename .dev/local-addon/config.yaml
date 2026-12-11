@@ -45,3 +45,6 @@ schema:
   mqtt_port: port?
   mqtt_username: str?
   mqtt_password: password?
+  mqtt_tls: bool?
+  mqtt_tls_insecure: bool?
+  mqtt_discovery_prefix: str?

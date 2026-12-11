@@ -27,28 +27,37 @@ configuration:
     name: Extra MQTT entity groups
     description: Extra Home Assistant entities to publish, any of registration, system, events. The default entities are always on.
   device_name:
-    name: MQTT device id
+    name: Device id (MQTT topics + entity ids)
     description: >-
-      Stem of the MQTT topics and Home Assistant unique ids (letters, digits, _ and -).
-      Empty keeps helix_modem, which keeps the entities and history of an existing setup.
-      Use a different value when another copy of the exporter already publishes to the same broker.
+      Technical id, not a name: the stem of the MQTT topics and Home Assistant entity ids (letters,
+      digits, _ and -). Leave it empty (helix_modem). Change it only to run a second copy next to an
+      existing one; changing it later creates new entities.
   device_label:
-    name: Device name in Home Assistant
-    description: Title of the Home Assistant device. Empty uses the vendor and model read from the modem.
+    name: Display name (cosmetic)
+    description: Title shown for the device in Home Assistant. Safe to change at any time; empty uses the vendor and model read from the modem. Does not change any id.
   log_level:
     name: Log level
     description: How much the add-on logs.
   mqtt_host:
     name: MQTT broker host (optional)
-    description: Only for a broker that is not the Mosquitto add-on. Empty uses the broker that Home Assistant offers.
+    description: For EMQX or any broker that is not the Mosquitto add-on (see Documentation, "Using EMQX"). Empty uses the broker that the Supervisor offers.
   mqtt_port:
     name: MQTT broker port
-    description: Port of the external broker (default 1883).
+    description: Port of the broker (default 1883; TLS is usually 8883).
   mqtt_username:
     name: MQTT user name
     description: User name for the external broker.
   mqtt_password:
     name: MQTT password
     description: Password for the external broker. Never written to the log.
+  mqtt_tls:
+    name: MQTT over TLS
+    description: Turn on for a TLS port (usually 8883). Empty keeps it off.
+  mqtt_tls_insecure:
+    name: MQTT TLS - do not verify the certificate
+    description: Only with MQTT over TLS and a broker with a self-signed certificate (the EMQX add-on).
+  mqtt_discovery_prefix:
+    name: MQTT discovery prefix
+    description: Only if Home Assistant's MQTT integration uses a prefix other than homeassistant.
 network:
   8080/tcp: Prometheus metrics (/metrics) and health probes. Off by default; the web interface is only available through the Home Assistant sidebar.
