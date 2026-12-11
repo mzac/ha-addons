@@ -1,0 +1,83 @@
+name: Follow upstream release
+# Opens a pull request when mzac/rdkb-modem-exporter has a newer release whose image is published.
+# Uses only this repository's GITHUB_TOKEN. Needs Settings > Actions > General > "Allow GitHub
+# Actions to create and approve pull requests". PRs made with GITHUB_TOKEN do not trigger other
+# workflows: run "Lint" by hand on the branch (Actions tab) before merging.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: upstream-release
+jobs:
+  follow:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      UPSTREAM: mzac/rdkb-modem-exporter
+      ADDON: rdkb-modem-exporter
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - name: Latest release
+        id: up
+        run: |
+          set -euo pipefail
+          tag=$(gh api "repos/$UPSTREAM/releases/latest" --jq .tag_name)
+          new=${tag#v}
+          [[ "$new" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "not a plain release: $tag" >&2; exit 1; }
+          cur=$(sed -n 's/^version: *"\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$ADDON/config.yaml")
+          echo "current $cur, upstream $new"
+          newest=$(printf '%s\n%s\n' "$cur" "$new" | sort -V | tail -1)
+          if [ "$new" = "$cur" ] || [ "$newest" != "$new" ]; then
+            echo "update=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if gh pr list --head "upstream/$new" --state all --json number --jq length | grep -qv '^0$'; then
+            echo "a pull request for $new exists already"
+            echo "update=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "update=true" >> "$GITHUB_OUTPUT"
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+          echo "cur=$cur" >> "$GITHUB_OUTPUT"
+      - name: The image must exist (public package)
+        if: steps.up.outputs.update == 'true'
+        run: docker buildx imagetools inspect "ghcr.io/$UPSTREAM:${{ steps.up.outputs.new }}"
+      - name: Pull request
+        if: steps.up.outputs.update == 'true'
+        env:
+          NEW: ${{ steps.up.outputs.new }}
+          CUR: ${{ steps.up.outputs.cur }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "upstream/$NEW"
+          sed -i "s/^version: .*/version: \"$NEW\"/" "$ADDON/config.yaml"
+          python3 - <<'PY'
+          import os
+          p = os.environ["ADDON"] + "/CHANGELOG.md"
+          new = os.environ["NEW"]
+          s = open(p).read()
+          entry = (
+              f"## {new}\n\n* Follows the exporter release {new}: "
+              f"https://github.com/{os.environ['UPSTREAM']}/releases/tag/v{new}\n\n"
+          )
+          i = s.index("\n## ") + 1
+          open(p, "w").write(s[:i] + entry + s[i:])
+          PY
+          git add "$ADDON/config.yaml" "$ADDON/CHANGELOG.md"
+          git commit -m "$ADDON $NEW"
+          git push origin "upstream/$NEW"
+          {
+            echo "The exporter released v$NEW (image ghcr.io/$UPSTREAM:$NEW exists)."
+            echo "Version bumped from $CUR and a changelog entry added."
+            echo "Check the upstream release notes for new options (config.yaml schema and"
+            echo "translations) before merging."
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head "upstream/$NEW" --title "$ADDON $NEW" \
+            --body-file "$RUNNER_TEMP/body.md"

@@ -1,0 +1,48 @@
+configuration:
+  modem_url:
+    name: Modem address
+    description: Address of the cable modem's web interface, normally http://10.0.0.1 (no path).
+  modem_username:
+    name: Modem user name
+    description: The modem's admin user, normally admin.
+  modem_password:
+    name: Modem password
+    description: The modem's admin password. Never written to the log.
+  modem_tls_verify:
+    name: Verify the modem's TLS certificate
+    description: Only for an https:// modem address. Modems use self-signed certificates, so leave this off.
+  poll_interval:
+    name: Poll interval (seconds)
+    description: Seconds between reads of the modem. The minimum is 60; the modem's web interface is slow and single-threaded.
+  extended_stats:
+    name: Read the extra pages
+    description: Also read a few more read-only pages (connection status, hardware, LAN), at most one extra request per poll.
+  expose_wan_ip:
+    name: Show public addresses
+    description: Show the WAN and delegated-prefix addresses in the web interface, MQTT and events. Turn off before sharing screenshots or logs.
+  retention_days:
+    name: History retention (days)
+    description: How long the history in the add-on's data directory is kept. It is part of Home Assistant backups.
+  mqtt_entities:
+    name: Extra MQTT entity groups
+    description: Extra Home Assistant entities to publish, any of registration, system, events. The default entities are always on.
+  device_label:
+    name: Device name in Home Assistant
+    description: Title of the Home Assistant device. Empty uses the vendor and model read from the modem.
+  log_level:
+    name: Log level
+    description: How much the add-on logs.
+  mqtt_host:
+    name: MQTT broker host (optional)
+    description: Only for a broker that is not the Mosquitto add-on. Empty uses the broker that Home Assistant offers.
+  mqtt_port:
+    name: MQTT broker port
+    description: Port of the external broker (default 1883).
+  mqtt_username:
+    name: MQTT user name
+    description: User name for the external broker.
+  mqtt_password:
+    name: MQTT password
+    description: Password for the external broker. Never written to the log.
+network:
+  8080/tcp: Prometheus metrics (/metrics) and health probes. Off by default; the web interface is only available through the Home Assistant sidebar.

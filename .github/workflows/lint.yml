@@ -1,0 +1,49 @@
+name: Lint
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  addon:
+    name: Add-on configuration
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        addon: [rdkb-modem-exporter]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: frenck/action-app-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98 # v2.21.3
+        with:
+          path: ./${{ matrix.addon }}
+  yaml:
+    name: YAML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: pipx run yamllint==1.38.0 -c .yamllint.yml .
+  consistency:
+    name: Version, slug and image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: slug = folder, version = newest CHANGELOG entry, no hidden build
+        run: |
+          set -eu
+          for d in */; do
+            d=${d%/}
+            [ -f "$d/config.yaml" ] || continue
+            slug=$(sed -n 's/^slug: *//p' "$d/config.yaml")
+            ver=$(sed -n 's/^version: *"\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$d/config.yaml")
+            top=$(sed -n 's/^## \[\{0,1\}\([0-9][^] ]*\).*/\1/p' "$d/CHANGELOG.md" | head -1)
+            [ "$slug" = "$d" ] || { echo "$d: slug $slug != folder" >&2; exit 1; }
+            [ "$ver" = "$top" ] || { echo "$d: version $ver != CHANGELOG $top" >&2; exit 1; }
+            echo "$d $ver ok"
+          done

@@ -1,0 +1,46 @@
+name: RDK-B Modem Exporter (local build)
+version: "dev"
+slug: rdkb-modem-exporter-dev
+description: Test build of a branch of rdkb-modem-exporter (not for normal use)
+url: https://github.com/mzac/rdkb-modem-exporter
+arch:
+  - amd64
+  - aarch64
+stage: experimental
+boot: manual
+backup: cold
+ingress: true
+panel_icon: mdi:router-network
+panel_title: Modem (dev)
+ports:
+  8080/tcp: null
+services:
+  - mqtt:want
+options:
+  modem_url: http://10.0.0.1
+  modem_username: admin
+  modem_password: null
+  modem_tls_verify: false
+  poll_interval: 120
+  extended_stats: true
+  expose_wan_ip: true
+  retention_days: 30
+  mqtt_entities: []
+  log_level: DEBUG
+schema:
+  modem_url: url
+  modem_username: str
+  modem_password: password
+  modem_tls_verify: bool
+  poll_interval: int(60,3600)
+  extended_stats: bool
+  expose_wan_ip: bool
+  retention_days: int(1,3650)
+  mqtt_entities:
+    - list(registration|system|events)?
+  device_label: str?
+  log_level: list(DEBUG|INFO|WARNING|ERROR)
+  mqtt_host: str?
+  mqtt_port: port?
+  mqtt_username: str?
+  mqtt_password: password?
