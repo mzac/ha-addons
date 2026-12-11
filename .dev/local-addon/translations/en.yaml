@@ -28,7 +28,10 @@ configuration:
     description: Extra Home Assistant entities to publish, any of registration, system, events. The default entities are always on.
   device_name:
     name: MQTT device id
-    description: Stem of the MQTT topics and Home Assistant unique ids (letters, digits, _ and -). Empty keeps helix_modem, which keeps the entities and history of an existing setup. Use a different value when another copy of the exporter already publishes to the same broker.
+    description: >-
+      Stem of the MQTT topics and Home Assistant unique ids (letters, digits, _ and -).
+      Empty keeps helix_modem, which keeps the entities and history of an existing setup.
+      Use a different value when another copy of the exporter already publishes to the same broker.
   device_label:
     name: Device name in Home Assistant
     description: Title of the Home Assistant device. Empty uses the vendor and model read from the modem.
