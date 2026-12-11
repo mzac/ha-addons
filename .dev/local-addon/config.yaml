@@ -38,6 +38,7 @@ schema:
   retention_days: int(1,3650)
   mqtt_entities:
     - list(registration|system|events)?
+  device_name: match(^[A-Za-z0-9_-]+$)?
   device_label: str?
   log_level: list(DEBUG|INFO|WARNING|ERROR)
   mqtt_host: str?
