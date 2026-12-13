@@ -1,7 +1,7 @@
 name: TunerDeck
 version: "1.0.0"
 slug: tunerdeck
-description: Watch live TV from your HDHomeRun in any browser, up to 4 channels at once, with a program guide
+description: Watch live TV from your HDHomeRun in any browser, as many channels at once as you have tuners, with a program guide
 url: https://github.com/mzac/tunerdeck
 image: ghcr.io/mzac/tunerdeck
 arch:
@@ -18,13 +18,12 @@ ports:
   8000/tcp: null
 options:
   hdhomerun_host: ""
-  max_tuners: 4
   default_quality: medium
   ha_admins: []
   log_level: INFO
 schema:
   hdhomerun_host: str?
-  max_tuners: int(1,4)
+  max_tuners: int(1,32)?
   default_quality: list(low|medium|high)
   ha_admins:
     - str

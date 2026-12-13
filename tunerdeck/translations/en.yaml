@@ -1,10 +1,10 @@
 configuration:
   hdhomerun_host:
     name: HDHomeRun address
-    description: IP address or host name of your HDHomeRun, e.g. 192.168.1.100. Leave empty to set it in TunerDeck (Settings > HDHomeRun > Find my HDHomeRun).
+    description: IP address or host name of your HDHomeRun, e.g. 192.168.1.100. Several devices are separated by commas. Leave empty to set it in TunerDeck (Settings > HDHomeRun > Find my HDHomeRun).
   max_tuners:
     name: Max tuners TunerDeck may use
-    description: Tuners shared by everyone (1 to 4). People watching the same channel share one tuner.
+    description: Optional cap on tuners shared by everyone. Empty uses every tuner of every HDHomeRun. People watching the same channel share one tuner.
   default_quality:
     name: Default quality
     description: low (360p), medium (540p) or high (720p). Lower uses less CPU, which matters on a Raspberry Pi.

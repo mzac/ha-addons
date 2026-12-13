@@ -19,7 +19,7 @@ Older Home Assistant versions call apps *add-ons* (**Settings > Add-ons > Add-on
 | App | What it does |
 |---|---|
 | [RDK-B Modem Exporter](rdkb-modem-exporter/) | Signal stats, history, diagnosis and Home Assistant (MQTT) entities for RDK-B cable gateways (XB6 / XB7 / XB8). Runs the image of [mzac/rdkb-modem-exporter](https://github.com/mzac/rdkb-modem-exporter) (amd64, aarch64). |
-| [TunerDeck](tunerdeck/) | Watch live TV from your HDHomeRun in any browser from the Home Assistant sidebar: up to 4 channels at once, guide, captions, one tuner per channel. Runs the image of [mzac/tunerdeck](https://github.com/mzac/tunerdeck) (amd64, aarch64). |
+| [TunerDeck](tunerdeck/) | Watch live TV from your HDHomeRun in any browser from the Home Assistant sidebar: as many channels at once as you have tuners, guide, captions, one tuner per channel. Runs the image of [mzac/tunerdeck](https://github.com/mzac/tunerdeck) (amd64, aarch64). |
 
 ## Maintenance
 

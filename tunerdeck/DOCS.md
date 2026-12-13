@@ -15,8 +15,8 @@ guide comes from SiliconDust's guide service, so Home Assistant needs internet a
 
 | Option | Default | Meaning |
 |---|---|---|
-| `hdhomerun_host` | empty | IP or host name of the HDHomeRun; empty = set it in TunerDeck |
-| `max_tuners` | `4` | Tuners TunerDeck may use (1 to 4); viewers of the same channel share one |
+| `hdhomerun_host` | empty | IP or host name of the HDHomeRun; several devices separated by commas (`192.168.1.20,192.168.1.21`); empty = set them in TunerDeck |
+| `max_tuners` | empty | Optional cap on the tuners TunerDeck may use; empty = all tuners of all devices. Viewers of the same channel share one |
 | `default_quality` | `medium` | `low` 360p, `medium` 540p or `high` 720p |
 | `ha_admins` | none | Home Assistant user names that are TunerDeck admins; others are viewers |
 | `public_url` | empty | Address used in playlist links, only with the direct port enabled |
