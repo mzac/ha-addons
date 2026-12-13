@@ -2,14 +2,15 @@
 
 Install the RDK-B Modem Exporter app in one click (the repository is added if needed):
 
-[![Open your Home Assistant instance and install the RDK-B Modem Exporter app (adds the repository if needed).](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=6c02c14d_rdkb-modem-exporter&repository_url=https%3A%2F%2Fgithub.com%2Fmzac%2Fha-addons)
+[![Open your Home Assistant instance and install the RDK-B Modem Exporter app (adds the repository if needed).](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=3f6e2cf8_rdkb-modem-exporter&repository_url=https%3A%2F%2Fgithub.com%2Fmzac%2Fha-apps)
 
 Or only add the repository:
 
-[![Open your Home Assistant instance and show the add app repository dialog with this repository pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmzac%2Fha-addons)
+[![Open your Home Assistant instance and show the add app repository dialog with this repository pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmzac%2Fha-apps)
 
 Or add the repository by hand: **Settings > Apps > App store > (three dots) > Repositories**
-and enter `https://github.com/mzac/ha-addons`.
+and enter `https://github.com/mzac/ha-apps`.
+Added the repository before 2026-12-13 as `https://github.com/mzac/ha-addons`? Keep it: GitHub redirects the old name. Do not add the new URL as well, or the app shows up twice (and a reinstall from the new one starts with empty history).
 Older Home Assistant versions call apps *add-ons* (**Settings > Add-ons > Add-on store**).
 
 ## Apps
