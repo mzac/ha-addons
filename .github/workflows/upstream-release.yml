@@ -1,5 +1,5 @@
 name: Follow upstream release
-# Opens a pull request when mzac/rdkb-modem-exporter has a newer release whose image is published.
+# Opens a pull request when an add-on's upstream project has a newer release whose image is published.
 # Uses only this repository's GITHUB_TOKEN. Needs Settings > Actions > General > "Allow GitHub
 # Actions to create and approve pull requests". PRs made with GITHUB_TOKEN do not trigger other
 # workflows: run "Lint" by hand on the branch (Actions tab) before merging.
@@ -14,10 +14,19 @@ concurrency: upstream-release
 jobs:
   follow:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - addon: rdkb-modem-exporter
+            upstream: mzac/rdkb-modem-exporter
+          - addon: tunerdeck
+            upstream: mzac/tunerdeck
     env:
       GH_TOKEN: ${{ github.token }}
-      UPSTREAM: mzac/rdkb-modem-exporter
-      ADDON: rdkb-modem-exporter
+      UPSTREAM: ${{ matrix.upstream }}
+      ADDON: ${{ matrix.addon }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -64,7 +73,7 @@ jobs:
           new = os.environ["NEW"]
           s = open(p).read()
           entry = (
-              f"## {new}\n\n* Follows the exporter release {new}: "
+              f"## {new}\n\n* Follows the upstream release {new}: "
               f"https://github.com/{os.environ['UPSTREAM']}/releases/tag/v{new}\n\n"
           )
           i = s.index("\n## ") + 1
@@ -74,7 +83,7 @@ jobs:
           git commit -m "$ADDON $NEW"
           git push origin "upstream/$NEW"
           {
-            echo "The exporter released v$NEW (image ghcr.io/$UPSTREAM:$NEW exists)."
+            echo "$UPSTREAM released v$NEW (image ghcr.io/$UPSTREAM:$NEW exists)."
             echo "Version bumped from $CUR and a changelog entry added."
             echo "Check the upstream release notes for new options (config.yaml schema and"
             echo "translations) before merging."

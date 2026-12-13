@@ -1,0 +1,21 @@
+configuration:
+  hdhomerun_host:
+    name: HDHomeRun address
+    description: IP address or host name of your HDHomeRun, e.g. 192.168.1.100. Leave empty to set it in TunerDeck (Settings > HDHomeRun > Find my HDHomeRun).
+  max_tuners:
+    name: Max tuners TunerDeck may use
+    description: Tuners shared by everyone (1 to 4). People watching the same channel share one tuner.
+  default_quality:
+    name: Default quality
+    description: low (360p), medium (540p) or high (720p). Lower uses less CPU, which matters on a Raspberry Pi.
+  ha_admins:
+    name: TunerDeck admins
+    description: Home Assistant user names that are admins in TunerDeck. Everyone else who opens the TV panel is a viewer. Leave empty to make the first person who opens TunerDeck the admin.
+  public_url:
+    name: Address for other apps
+    description: Only if you enable the direct port below and use playlist links in VLC, Kodi or TiviMate, e.g. http://192.168.1.10:8000.
+  log_level:
+    name: Log level
+    description: DEBUG also logs ffmpeg's messages for each stream.
+network:
+  8000/tcp: Direct access without Home Assistant (smart TV browsers, VLC, Kodi, TiviMate). Disabled by default; the sidebar panel works without it.
