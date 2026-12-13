@@ -116,5 +116,5 @@ app is stopped while a backup runs, so the database is consistent; polling resum
 
 ## License
 
-MIT. The app definition lives in [mzac/ha-addons](https://github.com/mzac/ha-addons); the
+MIT. The app definition lives in [mzac/ha-apps](https://github.com/mzac/ha-apps); the
 program in [mzac/rdkb-modem-exporter](https://github.com/mzac/rdkb-modem-exporter).
