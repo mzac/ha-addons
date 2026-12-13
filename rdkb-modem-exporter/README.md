@@ -7,9 +7,9 @@ changes anything on the modem.
 * A web UI in the Home Assistant sidebar: signal levels, channels, history charts, a diagnosis of
   what looks wrong and what to tell your ISP.
 * Home Assistant entities through MQTT discovery (picked up automatically when the Mosquitto broker
-  add-on is installed), plus ready-made automation blueprints.
+  app is installed), plus ready-made automation blueprints.
 * Prometheus metrics (optional port).
 
-This add-on runs the same image as the standalone project:
+This app runs the same image as the standalone project:
 [mzac/rdkb-modem-exporter](https://github.com/mzac/rdkb-modem-exporter). Setup and options: see the
 **Documentation** tab.

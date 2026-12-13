@@ -22,7 +22,7 @@ configuration:
     description: Show the WAN and delegated-prefix addresses in the web interface, MQTT and events. Turn off before sharing screenshots or logs.
   retention_days:
     name: History retention (days)
-    description: How long the history in the add-on's data directory is kept. It is part of Home Assistant backups.
+    description: How long the history in the app's data directory is kept. It is part of Home Assistant backups.
   mqtt_entities:
     name: Extra MQTT entity groups
     description: Extra Home Assistant entities to publish, any of registration, system, events. The default entities are always on.
@@ -37,10 +37,10 @@ configuration:
     description: Title shown for the device in Home Assistant. Safe to change at any time; empty uses the vendor and model read from the modem. Does not change any id.
   log_level:
     name: Log level
-    description: How much the add-on logs.
+    description: How much the app logs.
   mqtt_host:
     name: MQTT broker host (optional)
-    description: For EMQX or any broker that is not the Mosquitto add-on (see Documentation, "Using EMQX"). Empty uses the broker that the Supervisor offers.
+    description: For EMQX or any broker that is not the Mosquitto app (see Documentation, "Using EMQX"). Empty uses the broker that the Supervisor offers.
   mqtt_port:
     name: MQTT broker port
     description: Port of the broker (default 1883; TLS is usually 8883).
@@ -55,7 +55,7 @@ configuration:
     description: Turn on for a TLS port (usually 8883). Empty keeps it off.
   mqtt_tls_insecure:
     name: MQTT TLS - do not verify the certificate
-    description: Only with MQTT over TLS and a broker with a self-signed certificate (the EMQX add-on).
+    description: Only with MQTT over TLS and a broker with a self-signed certificate (the EMQX app).
   mqtt_discovery_prefix:
     name: MQTT discovery prefix
     description: Only if Home Assistant's MQTT integration uses a prefix other than homeassistant.
