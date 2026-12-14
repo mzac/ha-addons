@@ -3,7 +3,7 @@
 Install an app in one click (the repository is added if needed):
 
 * **RDK-B Modem Exporter** [![Open your Home Assistant instance and install the RDK-B Modem Exporter app (adds the repository if needed).](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=3f6e2cf8_rdkb-modem-exporter&repository_url=https%3A%2F%2Fgithub.com%2Fmzac%2Fha-apps)
-* **TunerDeck** [![Open your Home Assistant instance and install the TunerDeck app (adds the repository if needed).](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=3f6e2cf8_tunerdeck&repository_url=https%3A%2F%2Fgithub.com%2Fmzac%2Fha-apps)
+* **OTADeck** [![Open your Home Assistant instance and install the OTADeck app (adds the repository if needed).](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=3f6e2cf8_otadeck&repository_url=https%3A%2F%2Fgithub.com%2Fmzac%2Fha-apps)
 
 Or only add the repository:
 
@@ -19,13 +19,13 @@ Older Home Assistant versions call apps *add-ons* (**Settings > Add-ons > Add-on
 | App | What it does |
 |---|---|
 | [RDK-B Modem Exporter](rdkb-modem-exporter/) | Signal stats, history, diagnosis and Home Assistant (MQTT) entities for RDK-B cable gateways (XB6 / XB7 / XB8). Runs the image of [mzac/rdkb-modem-exporter](https://github.com/mzac/rdkb-modem-exporter) (amd64, aarch64). |
-| [TunerDeck](tunerdeck/) | Watch live TV from your HDHomeRun in any browser from the Home Assistant sidebar: as many channels at once as you have tuners, guide, captions, one tuner per channel. Runs the image of [mzac/tunerdeck](https://github.com/mzac/tunerdeck) (amd64, aarch64). |
+| [OTADeck](otadeck/) | Watch live TV from your HDHomeRun in any browser from the Home Assistant sidebar: as many channels at once as you have tuners, guide, captions, one tuner per channel. Runs the image of [mzac/otadeck](https://github.com/mzac/otadeck) (amd64, aarch64). |
 
 ## Maintenance
 
 * `Lint` checks every app's `config.yaml` with the Home Assistant app linter.
 * `Follow upstream release` runs daily for each app: when its upstream project
-  (`mzac/rdkb-modem-exporter`, `mzac/tunerdeck`) has a newer GitHub release whose image
+  (`mzac/rdkb-modem-exporter`, `mzac/otadeck`) has a newer GitHub release whose image
   `ghcr.io/mzac/<project>:<version>` exists, it opens a pull request that
   sets the app `version` (= the image tag) and adds a changelog entry. It uses only this
   repository's own `GITHUB_TOKEN`; enable *Settings > Actions > General > Allow GitHub Actions to

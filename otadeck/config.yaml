@@ -1,9 +1,9 @@
-name: TunerDeck
+name: OTADeck
 version: "1.0.0"
-slug: tunerdeck
+slug: otadeck
 description: Watch live TV from your HDHomeRun in any browser, as many channels at once as you have tuners, with a program guide
-url: https://github.com/mzac/tunerdeck
-image: ghcr.io/mzac/tunerdeck
+url: https://github.com/mzac/otadeck
+image: ghcr.io/mzac/otadeck
 arch:
   - amd64
   - aarch64
