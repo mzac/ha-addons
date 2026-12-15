@@ -1,5 +1,5 @@
 name: OTADeck
-version: "1.0.0"
+version: "1.0.1"
 slug: otadeck
 description: Watch live TV from your HDHomeRun in any browser, as many channels at once as you have tuners, with a program guide
 url: https://github.com/mzac/otadeck
