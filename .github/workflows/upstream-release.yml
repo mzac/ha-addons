@@ -23,6 +23,8 @@ jobs:
             upstream: mzac/rdkb-modem-exporter
           - addon: otadeck
             upstream: mzac/otadeck
+          - addon: ttywall
+            upstream: mzac/ttywall
     env:
       GH_TOKEN: ${{ github.token }}
       UPSTREAM: ${{ matrix.upstream }}
