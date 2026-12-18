@@ -21,7 +21,7 @@ Older Home Assistant versions call apps *add-ons* (**Settings > Add-ons > Add-on
 |---|---|
 | [RDK-B Modem Exporter](rdkb-modem-exporter/) | Signal stats, history, diagnosis and Home Assistant (MQTT) entities for RDK-B cable gateways (XB6 / XB7 / XB8). Runs the image of [mzac/rdkb-modem-exporter](https://github.com/mzac/rdkb-modem-exporter) (amd64, aarch64). |
 | [OTADeck](otadeck/) | Watch live TV from your HDHomeRun in any browser from the Home Assistant sidebar: as many channels at once as you have tuners, guide, captions, one tuner per channel. Runs the image of [mzac/otadeck](https://github.com/mzac/otadeck) (amd64, aarch64). |
-| [ttywall](ttywall/) | A text-mode status wall for your home lab: Home Assistant, Kubernetes, Icinga, UniFi and more on the console of a Raspberry Pi or any Linux box, with a quiet flashing border when something needs attention. Configured in the sidebar. Runs the image of [mzac/ttywall](https://github.com/mzac/ttywall) (amd64, aarch64). |
+| [ttywall](ttywall/) | A status wall for your home lab or NOC: Home Assistant, Kubernetes, Icinga, UniFi and more on the console of a Raspberry Pi or any Linux box, with a quiet flashing border when something needs attention, plus optional pictures (ADS-B radar, cameras, a studio clock). Configured in the sidebar. Runs the image of [mzac/ttywall](https://github.com/mzac/ttywall) (amd64, aarch64). |
 
 ## Maintenance
 
